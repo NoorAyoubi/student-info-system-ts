@@ -1,7 +1,7 @@
 export interface Student {
-  id: string;          // ת"ז
+  id: string; // ת"ז
   fullName: string;
   email: string;
-  status: 'פעיל' | 'סיים';
+  status: "פעיל" | "סיים";
   courseIds: string[];
 }

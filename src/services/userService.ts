@@ -1,4 +1,3 @@
-// src/services/userService.ts ✅
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { User } from "../models/User";

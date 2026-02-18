@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { TextField, Button, Stack, Snackbar, MenuItem } from '@mui/material';
-import { Student } from '../models/Student';
-import { storageService } from '../services/storageService';
+import { useEffect, useState } from "react";
+import { TextField, Button, Stack, Snackbar, MenuItem } from "@mui/material";
+import { Student } from "../models/Student";
+import { storageService } from "../services/storageService";
 
 interface Props {
   selected?: Student;
@@ -9,21 +9,20 @@ interface Props {
 }
 
 export default function StudentForm({ selected, onSave }: Props) {
-  const [id, setId] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'פעיל' | 'סיים'>('פעיל');
+  const [id, setId] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"פעיל" | "סיים">("פעיל");
   const [open, setOpen] = useState(false);
 
-  const students = storageService.get<Student>('students');
+  const students = storageService.get<Student>("students");
 
-  const isDuplicate =
-    !selected && students.some(s => s.id === id);
+  const isDuplicate = !selected && students.some((s) => s.id === id);
 
   const valid =
-    id.trim() !== '' &&
-    fullName.trim() !== '' &&
-    email.includes('@') &&
+    id.trim() !== "" &&
+    fullName.trim() !== "" &&
+    email.includes("@") &&
     !isDuplicate;
 
   useEffect(() => {
@@ -39,7 +38,7 @@ export default function StudentForm({ selected, onSave }: Props) {
     let list = students;
 
     if (selected) {
-      const i = list.findIndex(s => s.id === selected.id);
+      const i = list.findIndex((s) => s.id === selected.id);
       list[i] = { ...selected, fullName, email, status };
     } else {
       list.push({
@@ -47,11 +46,11 @@ export default function StudentForm({ selected, onSave }: Props) {
         fullName,
         email,
         status,
-        courseIds: []
+        courseIds: [],
       });
     }
 
-    storageService.set('students', list);
+    storageService.set("students", list);
     setOpen(true);
     onSave();
   };
@@ -64,29 +63,29 @@ export default function StudentForm({ selected, onSave }: Props) {
         required
         disabled={!!selected}
         error={isDuplicate}
-        helperText={isDuplicate ? 'ת״ז כבר קיימת' : ''}
-        onChange={e => setId(e.target.value)}
+        helperText={isDuplicate ? "ת״ז כבר קיימת" : ""}
+        onChange={(e) => setId(e.target.value)}
       />
 
       <TextField
         label="שם מלא"
         value={fullName}
         required
-        onChange={e => setFullName(e.target.value)}
+        onChange={(e) => setFullName(e.target.value)}
       />
 
       <TextField
         label="אימייל"
         value={email}
         required
-        onChange={e => setEmail(e.target.value)}
+        onChange={(e) => setEmail(e.target.value)}
       />
 
       <TextField
         select
         label="סטטוס"
         value={status}
-        onChange={e => setStatus(e.target.value as any)}
+        onChange={(e) => setStatus(e.target.value as any)}
       >
         <MenuItem value="פעיל">פעיל</MenuItem>
         <MenuItem value="סיים">סיים</MenuItem>

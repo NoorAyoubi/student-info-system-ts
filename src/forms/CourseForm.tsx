@@ -1,14 +1,8 @@
-import { useEffect, useState } from 'react';
-import {
-  TextField,
-  Button,
-  Stack,
-  Snackbar,
-  MenuItem
-} from '@mui/material';
-import { Course } from '../models/Course';
-import { storageService } from '../services/storageService';
-import { isCourseCodeValid } from '../utils/validators';
+import { useEffect, useState } from "react";
+import { TextField, Button, Stack, Snackbar, MenuItem } from "@mui/material";
+import { Course } from "../models/Course";
+import { storageService } from "../services/storageService";
+import { isCourseCodeValid } from "../utils/validators";
 
 interface Props {
   selected?: Course;
@@ -16,16 +10,13 @@ interface Props {
 }
 
 export default function CourseForm({ selected, onSave }: Props) {
-  const [code, setCode] = useState('');
-  const [name, setName] = useState('');
+  const [code, setCode] = useState("");
+  const [name, setName] = useState("");
   const [credits, setCredits] = useState(0);
   const [semester, setSemester] = useState(1);
   const [open, setOpen] = useState(false);
 
-  const valid =
-    isCourseCodeValid(code) &&
-    name.trim() !== '' &&
-    credits > 0;
+  const valid = isCourseCodeValid(code) && name.trim() !== "" && credits > 0;
 
   useEffect(() => {
     if (selected) {
@@ -37,10 +28,10 @@ export default function CourseForm({ selected, onSave }: Props) {
   }, [selected]);
 
   const save = () => {
-    const list = storageService.get<Course>('courses');
+    const list = storageService.get<Course>("courses");
 
     if (selected) {
-      const i = list.findIndex(c => c.id === selected.id);
+      const i = list.findIndex((c) => c.id === selected.id);
       list[i] = { ...selected, code, name, credits, semester };
     } else {
       list.push({
@@ -49,11 +40,11 @@ export default function CourseForm({ selected, onSave }: Props) {
         name,
         credits,
         semester,
-        status: 'פעיל'
+        status: "פעיל",
       });
     }
 
-    storageService.set('courses', list);
+    storageService.set("courses", list);
     setOpen(true);
     onSave();
   };
@@ -66,31 +57,33 @@ export default function CourseForm({ selected, onSave }: Props) {
         required
         error={!isCourseCodeValid(code)}
         helperText="פורמט: CS123"
-        onChange={e => setCode(e.target.value)}
+        onChange={(e) => setCode(e.target.value)}
       />
 
       <TextField
         label="שם קורס"
         value={name}
         required
-        onChange={e => setName(e.target.value)}
+        onChange={(e) => setName(e.target.value)}
       />
 
       <TextField
         type="number"
         label='נ"ז'
         value={credits}
-        onChange={e => setCredits(+e.target.value)}
+        onChange={(e) => setCredits(+e.target.value)}
       />
 
       <TextField
         select
         label="סמסטר"
         value={semester}
-        onChange={e => setSemester(+e.target.value)}
+        onChange={(e) => setSemester(+e.target.value)}
       >
-        {[1,2,3,4,5,6].map(s => (
-          <MenuItem key={s} value={s}>{s}</MenuItem>
+        {[1, 2, 3, 4, 5, 6].map((s) => (
+          <MenuItem key={s} value={s}>
+            {s}
+          </MenuItem>
         ))}
       </TextField>
 
@@ -107,4 +100,3 @@ export default function CourseForm({ selected, onSave }: Props) {
     </Stack>
   );
 }
-

@@ -1,4 +1,4 @@
-import { Typography, Stack } from '@mui/material';
+import { Typography, Stack } from "@mui/material";
 
 export default function AdminHome() {
   return (
@@ -8,4 +8,3 @@ export default function AdminHome() {
     </Stack>
   );
 }
-

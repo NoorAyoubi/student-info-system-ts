@@ -1,13 +1,7 @@
-import { useEffect, useState } from 'react';
-import {
-  TextField,
-  Button,
-  Stack,
-  MenuItem,
-  Snackbar
-} from '@mui/material';
-import { DegreeRequirement } from '../models/DegreeRequirement';
-import { storageService } from '../services/storageService';
+import { useEffect, useState } from "react";
+import { TextField, Button, Stack, MenuItem, Snackbar } from "@mui/material";
+import { DegreeRequirement } from "../models/DegreeRequirement";
+import { storageService } from "../services/storageService";
 
 interface Props {
   selected?: DegreeRequirement;
@@ -15,39 +9,39 @@ interface Props {
 }
 
 export default function DegreeReqForm({ selected, onSave }: Props) {
-  const [name, setName] = useState('');
-  const [type, setType] = useState<'חובה' | 'בחירה'>('חובה');
+  const [name, setName] = useState("");
+  const [type, setType] = useState<"חובה" | "בחירה">("חובה");
   const [open, setOpen] = useState(false);
 
-  const isValid = name.trim() !== '';
+  const isValid = name.trim() !== "";
 
   useEffect(() => {
     if (selected) {
       setName(selected.name);
       setType(selected.type);
     } else {
-      setName('');
-      setType('חובה');
+      setName("");
+      setType("חובה");
     }
   }, [selected]);
 
   const handleSave = () => {
     if (!isValid) return;
 
-    const list = storageService.get<DegreeRequirement>('degreeReqs');
+    const list = storageService.get<DegreeRequirement>("degreeReqs");
 
     if (selected) {
-      const index = list.findIndex(d => d.id === selected.id);
+      const index = list.findIndex((d) => d.id === selected.id);
       list[index] = { ...selected, name, type };
-      storageService.set('degreeReqs', list);
+      storageService.set("degreeReqs", list);
     } else {
       list.push({
         id: Date.now().toString(),
         name,
         type,
-        courseIds: []
+        courseIds: [],
       });
-      storageService.set('degreeReqs', list);
+      storageService.set("degreeReqs", list);
     }
 
     setOpen(true);
@@ -61,25 +55,21 @@ export default function DegreeReqForm({ selected, onSave }: Props) {
         value={name}
         required
         error={!isValid}
-        helperText={!isValid ? 'שדה חובה' : ''}
-        onChange={e => setName(e.target.value)}
+        helperText={!isValid ? "שדה חובה" : ""}
+        onChange={(e) => setName(e.target.value)}
       />
 
       <TextField
         select
         label="סוג"
         value={type}
-        onChange={e => setType(e.target.value as any)}
+        onChange={(e) => setType(e.target.value as any)}
       >
         <MenuItem value="חובה">חובה</MenuItem>
         <MenuItem value="בחירה">בחירה</MenuItem>
       </TextField>
 
-      <Button
-        variant="contained"
-        disabled={!isValid}
-        onClick={handleSave}
-      >
+      <Button variant="contained" disabled={!isValid} onClick={handleSave}>
         שמירה
       </Button>
 
